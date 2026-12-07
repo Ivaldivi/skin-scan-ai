@@ -128,41 +128,43 @@ function ClassList({
 }
 
 function Diagram() {
+  // Lines are painted after the boxes and overlap each edge, so the phone
+  // photo and phone score meet the trunk instead of stopping in the gap.
   return (
-    <svg viewBox="0 0 560 280" className="w-full rounded-2xl border border-border bg-card" role="img" aria-label="Diagram of a shared trunk with two camera-specific scores">
-      <rect x="24" y="36" width="150" height="64" rx="14" fill="oklch(0.93 0.016 85)" />
-      <text x="99" y="64" textAnchor="middle" fill="oklch(0.24 0.025 200)" fontSize="15" fontFamily="Georgia, serif">
+    <svg viewBox="0 0 580 300" className="w-full rounded-2xl border border-border bg-card" role="img" aria-label="Diagram of a shared trunk. Phone photo and dermoscopy both feed the trunk. The trunk feeds a phone score and a dermoscopy score.">
+      <rect x="20" y="28" width="148" height="72" rx="14" fill="oklch(0.93 0.016 85)" />
+      <text x="94" y="58" textAnchor="middle" fill="oklch(0.24 0.025 200)" fontSize="15" fontFamily="Georgia, serif">
         Phone photo
       </text>
-      <text x="99" y="84" textAnchor="middle" fill="oklch(0.42 0.02 200)" fontSize="12">
+      <text x="94" y="78" textAnchor="middle" fill="oklch(0.42 0.02 200)" fontSize="12">
         required at home
       </text>
-      <rect x="24" y="168" width="150" height="64" rx="14" fill="oklch(0.93 0.016 85)" />
-      <text x="99" y="196" textAnchor="middle" fill="oklch(0.24 0.025 200)" fontSize="15" fontFamily="Georgia, serif">
+      <rect x="20" y="196" width="148" height="72" rx="14" fill="oklch(0.93 0.016 85)" />
+      <text x="94" y="226" textAnchor="middle" fill="oklch(0.24 0.025 200)" fontSize="15" fontFamily="Georgia, serif">
         Dermoscopy
       </text>
-      <text x="99" y="216" textAnchor="middle" fill="oklch(0.42 0.02 200)" fontSize="12">
+      <text x="94" y="246" textAnchor="middle" fill="oklch(0.42 0.02 200)" fontSize="12">
         optional later
       </text>
-      <rect x="230" y="78" width="140" height="112" rx="16" fill="oklch(0.36 0.055 196)" />
-      <text x="300" y="128" textAnchor="middle" fill="oklch(0.98 0.01 90)" fontSize="15" fontFamily="Georgia, serif">
+      <rect x="228" y="72" width="132" height="152" rx="16" fill="oklch(0.36 0.055 196)" />
+      <text x="294" y="140" textAnchor="middle" fill="oklch(0.98 0.01 90)" fontSize="15" fontFamily="Georgia, serif">
         Shared trunk
       </text>
-      <text x="300" y="150" textAnchor="middle" fill="oklch(0.92 0.02 90)" fontSize="12">
+      <text x="294" y="162" textAnchor="middle" fill="oklch(0.92 0.02 90)" fontSize="12">
         trained on both
       </text>
-      <rect x="420" y="36" width="116" height="64" rx="14" fill="oklch(0.46 0.04 70)" />
-      <text x="478" y="74" textAnchor="middle" fill="oklch(0.2 0.03 70)" fontSize="14" fontFamily="Georgia, serif">
+      <rect x="432" y="28" width="128" height="72" rx="14" fill="oklch(0.46 0.04 70)" />
+      <text x="496" y="70" textAnchor="middle" fill="oklch(0.2 0.03 70)" fontSize="14" fontFamily="Georgia, serif">
         Phone score
       </text>
-      <rect x="420" y="168" width="116" height="64" rx="14" fill="oklch(0.46 0.04 70)" />
-      <text x="478" y="206" textAnchor="middle" fill="oklch(0.2 0.03 70)" fontSize="14" fontFamily="Georgia, serif">
+      <rect x="432" y="196" width="128" height="72" rx="14" fill="oklch(0.46 0.04 70)" />
+      <text x="496" y="238" textAnchor="middle" fill="oklch(0.2 0.03 70)" fontSize="14" fontFamily="Georgia, serif">
         Scope score
       </text>
-      <path d="M174 68 H230" stroke="oklch(0.36 0.055 196)" strokeWidth="2" fill="none" />
-      <path d="M174 200 H210 V134 H230" stroke="oklch(0.36 0.055 196)" strokeWidth="2" fill="none" />
-      <path d="M370 110 H420" stroke="oklch(0.46 0.08 70)" strokeWidth="2" fill="none" />
-      <path d="M370 158 H390 V200 H420" stroke="oklch(0.46 0.08 70)" strokeWidth="2" fill="none" />
+      <path d="M160 64 H198 V108 H236" stroke="oklch(0.32 0.06 196)" strokeWidth="3" fill="none" strokeLinejoin="round" />
+      <path d="M160 232 H198 V188 H236" stroke="oklch(0.32 0.06 196)" strokeWidth="3" fill="none" strokeLinejoin="round" />
+      <path d="M352 108 H392 V64 H440" stroke="oklch(0.38 0.08 70)" strokeWidth="3" fill="none" strokeLinejoin="round" />
+      <path d="M352 188 H392 V232 H440" stroke="oklch(0.38 0.08 70)" strokeWidth="3" fill="none" strokeLinejoin="round" />
     </svg>
   );
 }

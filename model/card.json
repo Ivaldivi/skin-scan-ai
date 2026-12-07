@@ -1,0 +1,202 @@
+{
+  "ready": true,
+  "name": "Dermbridge",
+  "generatedAt": "2026-12-07T19:47:00.466692+00:00",
+  "imageSize": 224,
+  "seed": 42,
+  "epochsRan": 5,
+  "history": [
+    {
+      "epoch": 1,
+      "trainLoss": 0.4183,
+      "valAucClinical": 0.9545,
+      "valAucDermoscopy": 0.8824
+    },
+    {
+      "epoch": 2,
+      "trainLoss": 0.2957,
+      "valAucClinical": 0.9622,
+      "valAucDermoscopy": 0.893
+    },
+    {
+      "epoch": 3,
+      "trainLoss": 0.2546,
+      "valAucClinical": 0.9643,
+      "valAucDermoscopy": 0.8886
+    },
+    {
+      "epoch": 4,
+      "trainLoss": 0.2331,
+      "valAucClinical": 0.9687,
+      "valAucDermoscopy": 0.8938
+    },
+    {
+      "epoch": 5,
+      "trainLoss": 0.2228,
+      "valAucClinical": 0.9681,
+      "valAucDermoscopy": 0.8945
+    }
+  ],
+  "seconds": 292.9,
+  "selection": "Checkpoint with the highest validation ROC AUC on smartphone photos. Dermoscopy AUC breaks ties.",
+  "architecture": "MobileNetV3-Small trunk started from ImageNet. Stages through the 48-channel blocks stay frozen, including their batch-norm statistics. The 96-channel stages, the final convolution, and two linear scores are trained. Phone photos and dermoscopic photos share the trunk and use different scores. Training samples are rebalanced so each camera and each class contribute equally.",
+  "fusion": "These datasets are not paired views of the same lesion, so there is no learned fusion. When both photos are present the site shows both scores and does not average them.",
+  "positiveClasses": {
+    "clinical": [
+      "ACK actinic keratosis",
+      "BCC basal cell carcinoma",
+      "MEL melanoma",
+      "SCC squamous cell carcinoma"
+    ],
+    "dermoscopy": [
+      "akiec actinic keratosis and Bowen's",
+      "bcc basal cell carcinoma",
+      "mel melanoma"
+    ]
+  },
+  "negativeClasses": {
+    "clinical": [
+      "NEV nevus",
+      "SEK seborrheic keratosis"
+    ],
+    "dermoscopy": [
+      "nv nevus",
+      "bkl benign keratosis",
+      "df dermatofibroma",
+      "vasc vascular lesion"
+    ]
+  },
+  "split": "StratifiedGroupKFold keeps every HAM10000 lesion and every PAD-UFES-20 patient inside a single split. About 60% train, 20% validation, 20% test. The validation set chooses the screening line. The test set is scored once, after that choice.",
+  "counts": {
+    "clinical": {
+      "train": {
+        "n": 1358,
+        "positives": 1078,
+        "negatives": 280
+      },
+      "val": {
+        "n": 472,
+        "positives": 367,
+        "negatives": 105
+      },
+      "test": {
+        "n": 468,
+        "positives": 374,
+        "negatives": 94
+      }
+    },
+    "dermoscopy": {
+      "train": {
+        "n": 6030,
+        "positives": 1187,
+        "negatives": 4843
+      },
+      "val": {
+        "n": 1990,
+        "positives": 385,
+        "negatives": 1605
+      },
+      "test": {
+        "n": 1995,
+        "positives": 382,
+        "negatives": 1613
+      }
+    }
+  },
+  "modalities": {
+    "clinical": {
+      "label": "Smartphone or regular camera",
+      "dataset": "PAD-UFES-20",
+      "threshold": 0.939,
+      "rule": "On the validation photos, the threshold is the highest specificity among scores that still catch at least 85% of suspicious lesions.",
+      "validation": {
+        "n": 472,
+        "positives": 367,
+        "auc": 0.9687,
+        "averagePrecision": 0.99,
+        "sensitivity": 0.8501,
+        "specificity": 0.9333,
+        "tp": 312,
+        "fp": 7,
+        "tn": 98,
+        "fn": 55
+      },
+      "test": {
+        "n": 468,
+        "positives": 374,
+        "auc": 0.9539,
+        "averagePrecision": 0.9857,
+        "sensitivity": 0.8342,
+        "specificity": 0.9362,
+        "tp": 312,
+        "fp": 6,
+        "tn": 88,
+        "fn": 62
+      }
+    },
+    "dermoscopy": {
+      "label": "Dermoscopy",
+      "dataset": "HAM10000",
+      "threshold": 0.3388,
+      "rule": "On the validation photos, the threshold is the highest specificity among scores that still catch at least 85% of suspicious lesions.",
+      "validation": {
+        "n": 1990,
+        "positives": 385,
+        "auc": 0.8938,
+        "averagePrecision": 0.685,
+        "sensitivity": 0.8519,
+        "specificity": 0.7558,
+        "tp": 328,
+        "fp": 392,
+        "tn": 1213,
+        "fn": 57
+      },
+      "test": {
+        "n": 1995,
+        "positives": 382,
+        "auc": 0.895,
+        "averagePrecision": 0.6668,
+        "sensitivity": 0.8743,
+        "specificity": 0.7433,
+        "tp": 334,
+        "fp": 414,
+        "tn": 1199,
+        "fn": 48
+      }
+    }
+  },
+  "fitzpatrick": {
+    "unknown": 804,
+    "3": 392,
+    "1": 153,
+    "2": 876,
+    "4": 62,
+    "5": 10,
+    "6": 1
+  },
+  "hamLabelSource": {
+    "histo": 5340,
+    "follow_up": 3704,
+    "consensus": 902,
+    "confocal": 69
+  },
+  "skipped": {},
+  "population": {
+    "padPatients": 1373,
+    "hamLesions": 7470,
+    "padImages": 2298,
+    "hamImages": 10015
+  },
+  "licenses": [
+    {
+      "dataset": "PAD-UFES-20",
+      "license": "CC BY 4.0",
+      "citation": "Pacheco et al., Data in Brief, 2020. DOI: 10.17632/zr7vgbcyr2.1"
+    },
+    {
+      "dataset": "HAM10000",
+      "license": "CC BY-NC 4.0",
+      "citation": "Tschandl, Rosendahl, and Kittler, Scientific Data, 2018. DOI: 10.1038/sdata.2018.161"
+    }
+  ]
+}

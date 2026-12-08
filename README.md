@@ -2,9 +2,9 @@
 
 **Non-commercial product.** You may use, share, and study Dermbridge for research, teaching, and other non-commercial purposes. You may not sell it, include it in a paid product, or use it for commercial advantage. This limit follows the HAM10000 dataset license, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
-Dermbridge is a research prototype for a skin-lesion screen that people can use with a phone. It is trained on two public image sets: smartphone photos from PAD-UFES-20 and dermoscopic photos from HAM10000. At use time a phone photo is enough. A dermoscopic photo is optional and gets its own score.
+Dermbridge is a research prototype for a skin-lesion screen that people can use with a phone. It is trained on two public image sets: smartphone photos from PAD-UFES-20 and dermoscopic photos from HAM10000. Photos from a cellphone are able to be input to the model. A dermoscopic photo is optional and gets its own score.
 
-It is not a medical device and not a diagnosis. A score under the screening line does not mean a lesion is benign. Anything new, changing, bleeding, or worrying needs a clinician.
+It is not a medical device and not a diagnosis. A score under the screening line does not mean a lesion is benign. Anything new, changing, bleeding, or worrying needs to be evaluated by a clinician.
 
 ## Attribution
 
